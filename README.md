@@ -1,17 +1,16 @@
-# Tandem <img width="70" height="50" alt="Tandem logo" src="https://github.com/user-attachments/assets/b0445a19-d757-4d87-b9eb-32abdf04b7d8" />
+<p align="center">
+  <img src="docs/banner.svg" alt="Coins travel from both countries and meet in the middle. 60 is paid locally on each side and only 40 crosses the border as USDC." width="100%">
+</p>
 
-**Send together, save together.**
-Tandem matches cross-border transfers in opposing directions so remittances stop paying to cross a border it never needed to cross. Built on Stellar.
-
-[![Watch the Tandem demo video](https://img.youtube.com/vi/CfVpqylcWQw/maxresdefault.jpg)](https://www.youtube.com/watch?v=CfVpqylcWQw)
-
-*Click the image above to watch the demo on YouTube.*
+<p align="center">
+  <a href="https://tandem-c0xe.onrender.com/"><b>Live demo</b></a> ·
+  <a href="https://www.youtube.com/watch?v=CfVpqylcWQw"><b>Watch the video</b></a> ·
+  <a href="https://stellar.expert/explorer/testnet/contract/CBWQSYQH2DZDJ4IXWBWNN35KWJR6BKADT6YBCJJ2XJHXY7E3325WRQKE"><b>Contract on Stellar testnet</b></a>
+</p>
 
 A peer-to-peer remittance app that lowers fees and makes cross-border transfers more accessible by matching opposite transfers (like CAD to KES and KES to CAD), paying each out domestically, and sending only the unmatched remainder across the border as USDC on Stellar.
 
-Live demo: https://tandem-c0xe.onrender.com/
-
-Contract Key: CBWQSYQH2DZDJ4IXWBWNN35KWJR6BKADT6YBCJJ2XJHXY7E3325WRQKE
+[![Watch the Tandem demo video](https://img.youtube.com/vi/CfVpqylcWQw/maxresdefault.jpg)](https://www.youtube.com/watch?v=CfVpqylcWQw)
 
 ---
 
@@ -145,6 +144,21 @@ We built Tandem around the idea of trading some time delay for greater savings, 
 - **Fee comparison:** research comparing our service with current options for international transfers, compiled in a spreadsheet.
 - **Testing:** 500+ unit, smart contract, and randomized transaction tests on Testnet.
 
+## Run it locally
+
+You need Python 3, Node.js, Rust and the [Stellar CLI](https://developers.stellar.org/docs/tools/cli). Everything runs on Stellar testnet, so no real money is involved.
+
+```bash
+npm run setup             # install the Python and front end packages
+npm run deploy:contract   # deploy your own testnet contract and save its keys to .env.local
+npm run setup:treasury    # create the test account that supplies USDC for payouts
+npm run dev               # open http://localhost:3000
+```
+
+Keep `.env.local` private and never commit it.
+
+Once that's done, `npm test` runs the Python tests and `npm run test:contract` runs the smart contract tests. [docs/TESTING.md](docs/TESTING.md) shows how to check real transfers on testnet.
+
 ## Challenges we faced
 
 ### Testing on Testnet
@@ -160,13 +174,17 @@ Designing a user-controlled timer was difficult, because the timer length affect
 
 ---
 
-## Business model
+<details>
+<summary><b>Business model</b></summary>
+<br>
 
 Tandem works best at scale, because more transfers in both directions means more matches. Businesses that send large, frequent batches in both directions of a corridor add volume to both sides. That lets more retail transfers be matched instantly, with no cross-border settlement or FX conversion.
 
 - **Staying funded.** We sell first to money transfer operators (MTOs) and agencies, as an aggregator and netting layer. They already have customers and licenses, so we skip retail acquisition costs. A small per-transaction or SaaS fee brings in revenue from the first deal, and a few anchor clients can cover our runway.
 - **How users benefit.** Lower fees, better exchange rates, and faster transfers, with no crypto wallet required. Every new user, in either direction, improves matching for everyone else.
 - **How agencies and anchors benefit.** They cut pre-funding and FX costs and improve their liquidity. They can pass the savings on as cheaper transfers or earn a share of the fees, and they keep their brand and customers. In return, they provide transaction volume, local payout, and compliance coverage.
+
+</details>
 
 ---
 
