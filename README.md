@@ -22,6 +22,8 @@ Moving money between countries is fast. Turning cash into digital money and back
 
 **1. You choose how long you can wait.** A longer wait gives Tandem more time to find someone sending the other way.
 
+<img src="docs/timer.svg" alt="Example: sending 100 right away means all 100 crosses the border. Waiting 30 minutes leaves 30. Waiting an hour leaves only 10." width="100%">
+
 **2. Tandem matches your transfer.** Older transfers go first, and a transfer can be split across several matches.
 
 <img src="docs/matching.svg" alt="A new transfer of 100 is matched with waiting transfers of 40 and 50, oldest first. 90 is paid locally and only 10 crosses the border." width="100%">
