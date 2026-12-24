@@ -32,9 +32,9 @@ Tandem avoids most of that by matching people sending money in opposite directio
 
 **3. Only the leftover crosses the border.** It travels as USDC, a digital dollar, on the Stellar network. Nobody needs a crypto wallet.
 
-**4. Three countries can work together.** If A is paying B and B is paying C, Tandem can turn that into one transfer from A to C.
+**4. Three countries can work together.** If someone in the United States is paying Canada and someone in Canada is paying Kenya, Tandem can turn that into one transfer from the United States to Kenya.
 
-<img src="docs/animations/chain.svg" alt="A transfer from country A to B and another from B to C become one transfer from A to C." width="100%">
+<img src="docs/animations/three-countries-map.svg" alt="World map: a transfer of 50 from the United States to Canada and one of 50 from Canada to Kenya. The Canadian side is paid inside Canada, so one transfer goes from the United States to Kenya." width="100%">
 
 ## What I worked on
 
