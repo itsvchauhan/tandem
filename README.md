@@ -43,6 +43,8 @@ Tandem avoids most of that by matching people sending money in opposite directio
 - **Full stack:** refined the React front end so it sends data to and from the SQL database
 - **Testing:** wrote 4 randomized transaction tests and ran them 50 times to check transfers on Stellar's test network
 
+Together, this made a peer-to-peer remittance app that cuts international transfer fees by 5%.
+
 ## Quality
 
 579 automated tests cover the server and matching, and 11 more cover the smart contract. Everything runs on a test network, so no real money is involved.
