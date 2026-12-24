@@ -10,7 +10,7 @@
 
 **Tandem makes sending money abroad cheaper.** It finds people sending money in opposite directions, pays each of them from money that is already in the right country, and only sends the difference across the border.
 
-Hackathon finalist, built by a team in November 2026. This is my fork of the [original repo](https://github.com/ellayan-ctrl/tandem).
+**Top 8 of 60 teams** at the Waterloo Velocity Blockchain Innovation Challenge, built by a team in November 2026. This is my fork of the [original repo](https://github.com/ellayan-ctrl/tandem).
 
 ## The problem
 
@@ -38,10 +38,10 @@ Tandem avoids most of that by matching people sending money in opposite directio
 
 ## What I worked on
 
-- The matching algorithms ([`backend/matching.py`](backend/matching.py)): pairing opposite transfers oldest first, splitting one transfer across several matches, and linking transfers across three countries
-- The sender screens, the matching timer and the UAE to Philippines route
-- A live demo that walks through a transfer step by step
-- Checking real transfers on Stellar's test network, and putting the app online
+- **Transfer matching:** wrote the Python algorithms that route transfers between two and three countries ([`backend/matching.py`](backend/matching.py))
+- **Smart contracts:** designed the Soroban contract that sends the leftover money as crypto ([`soroban/`](soroban))
+- **Full stack:** refined the React front end so it sends data to and from the SQL database
+- **Testing:** wrote 4 randomized transaction tests and ran them 50 times to check transfers on Stellar's test network
 
 ## Quality
 
