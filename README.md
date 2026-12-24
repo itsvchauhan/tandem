@@ -36,7 +36,7 @@ Moving money between countries is fast. Turning cash into digital money and back
 
 ## What I worked on
 
-- Matching across three countries
+- The matching algorithms ([`backend/matching.py`](backend/matching.py)): pairing opposite transfers oldest first, splitting one transfer across several matches, and linking transfers across three countries
 - The sender screens, the matching timer and the UAE to Philippines route
 - A live demo that walks through a transfer step by step
 - Checking real transfers on Stellar's test network, and putting the app online
