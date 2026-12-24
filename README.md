@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Transfers from both countries meet in the middle. 60 is paid locally on each side and only 40 crosses the border as USDC." width="100%">
+  <img src="docs/animations/banner.svg" alt="Transfers from both countries meet in the middle. 60 is paid locally on each side and only 40 crosses the border as USDC." width="100%">
 </p>
 
 <p align="center">
@@ -18,23 +18,23 @@ Moving money between countries is fast. Turning cash into digital money and back
 
 Tandem avoids most of that by matching people sending money in opposite directions:
 
-<img src="docs/matching-map.svg" alt="On a world map, a transfer of 100 from the UAE to the Philippines finds an opposite transfer of 60. Each recipient gets 60 from money already in their country, and only 40 crosses the border." width="100%">
+<img src="docs/animations/matching-map.svg" alt="On a world map, a transfer of 100 from the UAE to the Philippines finds an opposite transfer of 60. Each recipient gets 60 from money already in their country, and only 40 crosses the border." width="100%">
 
 ## How it works
 
 **1. You choose how long you can wait.** A longer wait gives Tandem more time to find someone sending the other way.
 
-<img src="docs/timer.svg" alt="Example: sending 100 right away means all 100 crosses the border. Waiting 30 minutes leaves 30. Waiting an hour leaves only 10." width="100%">
+<img src="docs/animations/timer.svg" alt="Example: sending 100 right away means all 100 crosses the border. Waiting 30 minutes leaves 30. Waiting an hour leaves only 10." width="100%">
 
 **2. Tandem matches your transfer.** Older transfers go first, and a transfer can be split across several matches.
 
-<img src="docs/matching.svg" alt="A new transfer of 100 is matched with waiting transfers of 40 and 50, oldest first. 90 is paid locally and only 10 crosses the border." width="100%">
+<img src="docs/animations/matching.svg" alt="A new transfer of 100 is matched with waiting transfers of 40 and 50, oldest first. 90 is paid locally and only 10 crosses the border." width="100%">
 
 **3. Only the leftover crosses the border.** It travels as USDC, a digital dollar, on the Stellar network. Nobody needs a crypto wallet.
 
 **4. Three countries can work together.** If A is paying B and B is paying C, Tandem can turn that into one transfer from A to C.
 
-<img src="docs/chain.svg" alt="A transfer from country A to B and another from B to C become one transfer from A to C." width="100%">
+<img src="docs/animations/chain.svg" alt="A transfer from country A to B and another from B to C become one transfer from A to C." width="100%">
 
 ## What I worked on
 
