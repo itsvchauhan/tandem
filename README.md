@@ -12,6 +12,10 @@
 
 **Top 8 of 60 teams** at the Waterloo Velocity Blockchain Innovation Challenge, built by a team in November 2026. This is my fork of the [original repo](https://github.com/ellayan-ctrl/tandem).
 
+## Watch it work
+
+<a href="https://www.youtube.com/watch?v=CfVpqylcWQw"><img src="docs/screenshots/video.jpg" alt="Play the Tandem demo video on YouTube" width="100%"></a>
+
 ## The problem
 
 Moving money between countries is fast. Turning cash into digital money and back again is what costs the most, and people sending small amounts often feel it most.
@@ -19,6 +23,36 @@ Moving money between countries is fast. Turning cash into digital money and back
 Tandem avoids most of that by matching people sending money in opposite directions:
 
 <img src="docs/animations/matching-map.svg" alt="On a world map, a transfer of 100 from the UAE to the Philippines finds an opposite transfer of 60. Each recipient gets 60 from money already in their country, and only 40 crosses the border." width="100%">
+
+## The app
+
+**Send money.** Pick the two countries and an amount. Before you send, the app shows how much can be matched right now, how much would cross the border, and the fees.
+
+<img src="docs/screenshots/send.png" alt="The Send money screen with 45 of 50 dollars matched locally and 5 crossing on Stellar" width="100%">
+
+**Follow your transfer.** The receipt shows each match as it happens and how long is left to find more.
+
+<p align="center"><img src="docs/screenshots/receipt.png" alt="A transfer receipt: 45 dollars matched with two people, 5 still waiting" width="70%"></p>
+
+**See every order.** Live orders shows what is waiting, matched and settled.
+
+<img src="docs/screenshots/live-orders.png" alt="The Live Orders screen with totals and a list of orders" width="100%">
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/screenshots/my-transfers.png" alt="My transfers, showing where the sent money went" width="100%"><br><sub>My transfers: your own sending and receiving</sub></td>
+    <td width="50%" valign="top"><img src="docs/screenshots/history.png" alt="Transaction history across all country pairs" width="100%"><br><sub>Transaction history: every match across all countries</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/screenshots/calculator.png" alt="The cost calculator comparing Tandem with other ways to send" width="100%"><br><sub>Calculator: compare the cost with other ways to send</sub></td>
+    <td width="50%" valign="top"><img src="docs/screenshots/demo-tests.png" alt="Four guided demos and random tests" width="100%"><br><sub>Demo & tests: guided demos and random tests</sub></td>
+  </tr>
+</table>
+
+<sub>Screenshots are from a local run of the app with sandbox accounts and example transfers.</sub>
 
 ## How it works
 
