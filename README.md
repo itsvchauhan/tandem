@@ -16,7 +16,9 @@ Hackathon finalist, built by a team in November 2026. This is my fork of the [or
 
 Moving money between countries is fast. Turning cash into digital money and back again is what costs the most, and people sending small amounts often feel it most.
 
-<img src="docs/fees.svg" alt="Without Tandem, two opposite transfers pay four conversion fees and cross the border twice. With a full match there are no conversion fees and nothing crosses the border." width="100%">
+Tandem avoids most of that by matching people sending money in opposite directions:
+
+<img src="docs/matching-map.svg" alt="On a world map, a transfer of 100 from the UAE to the Philippines finds an opposite transfer of 60. Each recipient gets 60 from money already in their country, and only 40 crosses the border." width="100%">
 
 ## How it works
 
