@@ -69,7 +69,7 @@ Tandem avoids most of that by matching people sending money in opposite directio
 
 <img src="docs/animations/matching.svg" alt="A new transfer of 100 is matched with waiting transfers of 40 and 50, oldest first. 90 is paid locally and only 10 crosses the border." width="100%">
 
-**3. Only the leftover crosses the border.** It travels as USDC, a digital dollar, on the Stellar network. Nobody needs a crypto wallet.
+**3. Only the leftover crosses the border.** It travels as USDC, a digital dollar, on the Stellar network. A smart contract prevents double payments and keeps settlement records. Nobody needs a crypto wallet.
 
 **4. Three countries can work together.** If someone in the United States is paying Canada and someone in Canada is paying Kenya, Tandem can turn that into one transfer from the United States to Kenya.
 
