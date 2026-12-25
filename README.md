@@ -80,7 +80,7 @@ Tandem avoids most of that by matching people sending money in opposite directio
 Matched money skips both conversions and never crosses the border.
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph before["Without Tandem (per transfer)"]
     direction LR
     A1["Sender X<br/>AED cash"] --> A2["On-ramp<br/>Fee"] --> A3["Stellar<br/>Cheap, fast"] --> A4["Off-ramp<br/>Fee"] --> A5["Receiver Y<br/>PHP cash"]
