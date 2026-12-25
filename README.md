@@ -4,8 +4,7 @@
 
 <p align="center">
   <a href="https://tandem-c0xe.onrender.com/"><b>Try it live</b></a> ·
-  <a href="https://www.youtube.com/watch?v=CfVpqylcWQw"><b>Watch the demo</b></a> ·
-  <a href="docs/TECHNICAL.md"><b>Full technical write-up</b></a>
+  <a href="https://www.youtube.com/watch?v=CfVpqylcWQw"><b>Watch the demo</b></a>
 </p>
 
 **Tandem makes sending money abroad cheaper.** It finds people sending money in opposite directions, pays each of them from money that is already in the right country, and only sends the difference across the border.
@@ -19,6 +18,10 @@
 ## The problem
 
 Moving money between countries is fast. Turning cash into digital money and back again is what costs the most, and people sending small amounts often feel it most.
+
+The fee on the Stellar network itself is tiny (at least 0.00001 XLM per operation, and a ledger closes in about 5 seconds). The real hurdles are around it: setting up a wallet, then paying to turn cash into digital money and back again.
+
+Our first route is the UAE to the Philippines. About 975,000 Filipinos live in the UAE, which sends about 4.6% of the Philippines' cash remittances ($35.63 billion in total in 2025), or roughly $1.6 billion a year.
 
 Tandem avoids most of that by matching people sending money in opposite directions:
 
@@ -52,6 +55,8 @@ Tandem avoids most of that by matching people sending money in opposite directio
   </tr>
 </table>
 
+**Cash out nearby.** After receiving, you can look up places near you to turn digital money into cash.
+
 <sub>Screenshots are from a local run of the app with sandbox accounts and example transfers.</sub>
 
 ## How it works
@@ -70,6 +75,45 @@ Tandem avoids most of that by matching people sending money in opposite directio
 
 <img src="docs/animations/three-countries-map.svg" alt="World map: a transfer of 50 from the United States to Canada and one of 50 from Canada to Kenya. The Canadian side is paid inside Canada, so one transfer goes from the United States to Kenya." width="100%">
 
+## What this saves
+
+Matched money skips both conversions and never crosses the border.
+
+```mermaid
+flowchart LR
+  subgraph before["Without Tandem (per transfer)"]
+    direction LR
+    A1["Sender X<br/>AED cash"] --> A2["On-ramp<br/>Fee"] --> A3["Stellar<br/>Cheap, fast"] --> A4["Off-ramp<br/>Fee"] --> A5["Receiver Y<br/>PHP cash"]
+  end
+  subgraph after["With Tandem (fully matched)"]
+    direction LR
+    B1["Sender X"] --> B2["Local transfer"] --> B3["Receiver W"]
+    C1["Sender Z"] --> C2["Local transfer"] --> C3["Receiver Y"]
+  end
+  before ~~~ after
+
+  classDef fee fill:#FAECE7,stroke:#993C1D,color:#712B13
+  classDef neutral fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
+  classDef local fill:#E1F5EE,stroke:#0F6E56,color:#085041
+  class A2,A4 fee
+  class A1,A3,A5,B1,B3,C1,C3 neutral
+  class B2,C2 local
+```
+
+Two opposite transfers without Tandem cost four conversion fees and two border crossings. With a full match, there are no conversion fees and no border crossing, only local transfer fees.
+
+### Best, middle, and worst case
+
+| Case | What happens |
+| --- | --- |
+| **Worst case (same as before)** | No matches, which is likely in heavily one-directional corridors. The transfer goes through regular transfer services chosen by the sender. |
+| **Middle case (partial savings)** | A partial match saves crypto conversion fees on the matched part. The remainder is sent at regular domestic e-transfer or bank transfer rates, based on the anchor the user chooses. |
+| **Best case (full savings)** | A full match means the international transfer is supported entirely by domestic transfers, with cheaper domestic fees. |
+
+### Savings or speed
+
+You set the timer. A longer wait lets more matches form, so less has to be sent on Stellar. Designing that control was one of the harder parts of the project, along with testing on a live test network.
+
 ## What I worked on
 
 - **Transfer matching:** wrote the Python algorithms that route transfers between two and three countries ([`backend/matching.py`](backend/matching.py))
@@ -82,6 +126,26 @@ Together, this made a peer-to-peer remittance app that cuts international transf
 ## Quality
 
 579 automated tests cover the server and matching, and 11 more cover the smart contract. Everything runs on a test network, so no real money is involved.
+
+## What's next
+
+- **Tandem as an API.** We plan to turn the matching engine into an API, so any MTO, agency, or app can plug Tandem into its existing transfer flow instead of switching platforms.
+- **Partnerships with financial services that already offer transfers.** Banks, fintechs, and mobile money providers already have the customers and transfer features. By building on what they offer, we add matching without asking users to change how they send money, and every partner adds volume that improves matches for everyone.
+- **Multi-agency matching.** Matching is best when several transfer agencies use it together, so we will partner with or sell the platform to agencies and add crypto exchange as a new, lower-fee service built for the community.
+- **Anchor integrations.** Anchors can link user accounts so people can quickly convert between digital currency and cash when a transfer is sent.
+- **B2B cross-border transfers.** Bulk payments become cheaper and faster, and the two-way business volume also feeds retail matching.
+
+<details>
+<summary><b>Business model</b></summary>
+<br>
+
+Tandem works best at scale, because more transfers in both directions means more matches. Businesses that send large, frequent batches in both directions of a corridor add volume to both sides. That lets more retail transfers be matched instantly, with no cross-border settlement or FX conversion.
+
+- **Staying funded.** We sell first to money transfer operators (MTOs) and agencies, as an aggregator and netting layer. They already have customers and licenses, so we skip retail acquisition costs. A small per-transaction or SaaS fee brings in revenue from the first deal, and a few anchor clients can cover our runway.
+- **How users benefit.** Lower fees, better exchange rates, and faster transfers, with no crypto wallet required. Every new user, in either direction, improves matching for everyone else.
+- **How agencies and anchors benefit.** They cut pre-funding and FX costs and improve their liquidity. They can pass the savings on as cheaper transfers or earn a share of the fees, and they keep their brand and customers. In return, they provide transaction volume, local payout, and compliance coverage.
+
+</details>
 
 ## Built with
 
