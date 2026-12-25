@@ -10,7 +10,7 @@
 
 **Tandem makes sending money abroad cheaper.** It finds people sending money in opposite directions, pays each of them from money that is already in the right country, and only sends the difference across the border.
 
-**Top 8 of 60 teams** at the Waterloo Velocity Blockchain Innovation Challenge, built by a team in November 2026. This is my fork of the [original repo](https://github.com/ellayan-ctrl/tandem).
+**Top 8 of 60 teams** at the Waterloo Velocity Blockchain Innovation Challenge, built by a team.
 
 ## Watch it work
 
