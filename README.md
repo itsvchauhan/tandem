@@ -7,6 +7,8 @@
   <a href="https://www.youtube.com/watch?v=CfVpqylcWQw"><b>Watch the demo</b></a>
 </p>
 
+<p align="center"><sub>A prototype on Stellar's test network: no real money moves.</sub></p>
+
 **Tandem makes sending money abroad cheaper.** It finds people sending money in opposite directions, pays each of them from money that is already in the right country, and only sends the difference across the border.
 
 **Top 8 of 60 teams** at the Waterloo Velocity Blockchain Innovation Challenge, built by a team.
@@ -19,7 +21,7 @@
 
 Moving money between countries is fast. Turning cash into digital money and back again is what costs the most, and people sending small amounts often feel it most.
 
-The fee on the Stellar network itself is tiny (at least 0.00001 XLM per operation, and a ledger closes in about 5 seconds). The real hurdles are around it: setting up a wallet, then paying to turn cash into digital money and back again.
+The fee on the Stellar network itself is tiny (a fraction of a cent, and transfers settle in about 5 seconds). The real hurdles are around it: setting up a wallet, then paying to turn cash into digital money and back again.
 
 Our first route is the UAE to the Philippines. About 975,000 Filipinos live in the UAE, which sends about 4.6% of the Philippines' cash remittances ($35.63 billion in total in 2025), or roughly $1.6 billion a year.
 
@@ -71,7 +73,9 @@ Tandem avoids most of that by matching people sending money in opposite directio
 
 **3. Only the leftover crosses the border.** It travels as USDC, a digital dollar, on the Stellar network. A smart contract prevents double payments and keeps settlement records. Nobody needs a crypto wallet.
 
-**4. Three countries can work together.** If someone in the United States is paying Canada and someone in Canada is paying Kenya, Tandem can turn that into one transfer from the United States to Kenya.
+Matching runs inside a single database transaction, so two transfers can't claim the same money. Both senders need enough in their linked account to cover the whole transfer, and the matched part is taken as soon as it matches. A failed payout on Stellar is retried up to three times, and the contract settles each order only once. Local bank payments are simulated in this prototype, so it doesn't yet handle one of them failing halfway.
+
+**4. Three countries can work together.** If someone in the United States is paying Canada and someone in Canada is paying Kenya, Tandem can turn that into one transfer from the United States to Kenya. That new transfer isn't chained again, so a route has one hop at most.
 
 <img src="docs/animations/three-countries-map.svg" alt="World map: a transfer of 50 from the United States to Canada and one of 50 from Canada to Kenya. The Canadian side is paid inside Canada, so one transfer goes from the United States to Kenya." width="100%">
 
@@ -83,7 +87,7 @@ Matched money skips both conversions and never crosses the border.
 flowchart TB
   subgraph before["Without Tandem (per transfer)"]
     direction LR
-    A1["Sender X<br/>AED cash"] --> A2["On-ramp<br/>Fee"] --> A3["Stellar<br/>Cheap, fast"] --> A4["Off-ramp<br/>Fee"] --> A5["Receiver Y<br/>PHP cash"]
+    A1["Sender X<br/>AED cash"] --> A2["Cash → digital<br/>Fee"] --> A3["Stellar<br/>Cheap, fast"] --> A4["Digital → cash<br/>Fee"] --> A5["Receiver Y<br/>PHP cash"]
   end
   subgraph after["With Tandem (fully matched)"]
     direction LR
@@ -106,8 +110,8 @@ Two opposite transfers without Tandem cost four conversion fees and two border c
 
 | Case | What happens |
 | --- | --- |
-| **Worst case (same as before)** | No matches, which is likely in heavily one-directional corridors. The transfer goes through regular transfer services chosen by the sender. |
-| **Middle case (partial savings)** | A partial match saves crypto conversion fees on the matched part. The remainder is sent at regular domestic e-transfer or bank transfer rates, based on the anchor the user chooses. |
+| **Worst case (same as before)** | No matches, which is likely in heavily one-directional corridors. The whole amount crosses the border as USDC and pays both conversion fees. |
+| **Middle case (partial savings)** | The matched part is paid with local transfers and skips conversion. Only the remainder crosses the border as USDC, paying conversion fees to anchors (local partners that switch between cash and digital currency) at each end. |
 | **Best case (full savings)** | A full match means the international transfer is supported entirely by domestic transfers, with cheaper domestic fees. |
 
 ### Savings or speed
@@ -117,7 +121,7 @@ You set the timer. A longer wait lets more matches form, so less has to be sent 
 ## What I worked on
 
 - **Transfer matching:** wrote the Python algorithms that route transfers between two and three countries ([`backend/matching.py`](backend/matching.py))
-- **Smart contracts:** designed the Soroban contract that sends the leftover money as crypto ([`soroban/`](soroban))
+- **Smart contracts:** designed the contract, written for Soroban (Stellar's smart contract platform), that sends the leftover money as crypto ([`soroban/`](soroban))
 - **Full stack:** refined the React front end so it sends data to and from the SQL database
 - **Testing:** wrote 4 randomized transaction tests and ran them 50 times to check transfers on Stellar's test network
 
@@ -125,15 +129,14 @@ Together, this made a peer-to-peer remittance app that cuts international transf
 
 ## Quality
 
-579 automated tests cover the server and matching, and 11 more cover the smart contract. Everything runs on a test network, so no real money is involved.
+579 automated tests cover the server and matching, and 11 more cover the smart contract. Randomized tests also run the matcher on hundreds of random order books. They check that no money is created or lost in any country, and that simple two and three country cases send only the minimum across borders. Everything runs on a test network, so no real money is involved.
 
 ## What's next
 
-- **Tandem as an API.** We plan to turn the matching engine into an API, so any MTO, agency, or app can plug Tandem into its existing transfer flow instead of switching platforms.
-- **Partnerships with financial services that already offer transfers.** Banks, fintechs, and mobile money providers already have the customers and transfer features. By building on what they offer, we add matching without asking users to change how they send money, and every partner adds volume that improves matches for everyone.
-- **Multi-agency matching.** Matching is best when several transfer agencies use it together, so we will partner with or sell the platform to agencies and add crypto exchange as a new, lower-fee service built for the community.
-- **Anchor integrations.** Anchors can link user accounts so people can quickly convert between digital currency and cash when a transfer is sent.
-- **B2B cross-border transfers.** Bulk payments become cheaper and faster, and the two-way business volume also feeds retail matching.
+- **An API** so money transfer operators (MTOs), agencies and apps can add matching to their existing transfers.
+- **Partnerships** with banks, fintechs and mobile money providers, so people don't have to change how they send money.
+- **Anchor integrations** so linked accounts can switch between cash and digital currency when a transfer is sent.
+- **Business transfers** in bulk and in both directions, which also give retail transfers more to match with.
 
 <details>
 <summary><b>Business model</b></summary>
@@ -141,7 +144,7 @@ Together, this made a peer-to-peer remittance app that cuts international transf
 
 Tandem works best at scale, because more transfers in both directions means more matches. Businesses that send large, frequent batches in both directions of a corridor add volume to both sides. That lets more retail transfers be matched instantly, with no cross-border settlement or FX conversion.
 
-- **Staying funded.** We sell first to money transfer operators (MTOs) and agencies, as an aggregator and netting layer. They already have customers and licenses, so we skip retail acquisition costs. A small per-transaction or SaaS fee brings in revenue from the first deal, and a few anchor clients can cover our runway.
+- **Staying funded.** We sell first to MTOs and agencies, as an aggregator and netting layer. They already have customers and licenses, so we skip retail acquisition costs. A small per-transaction or SaaS fee brings in revenue from the first deal, and a few anchor clients can cover our runway.
 - **How users benefit.** Lower fees, better exchange rates, and faster transfers, with no crypto wallet required. Every new user, in either direction, improves matching for everyone else.
 - **How agencies and anchors benefit.** They cut pre-funding and FX costs and improve their liquidity. They can pass the savings on as cheaper transfers or earn a share of the fees, and they keep their brand and customers. In return, they provide transaction volume, local payout, and compliance coverage.
 
